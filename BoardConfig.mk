@@ -12,7 +12,8 @@ DEVICE_PATH := device/samsung/m10lte
 TARGET_BOARD_HAS_TFA_SEC_AUDIO_HAL := true
 TARGET_BOARD_HAS_SEC_AUDIO_HAL := false
 TARGET_BOARD_HAS_TFA_AMP := true
-TARGET_AUDIOHAL_VARIANT := samsung-exynos7870
+# TARGET_AUDIOHAL_VARIANT stays unset: samsung-exynos7870 also builds the open
+# source audio.primary.exynos7870, with the same name as the stock one.
 BOARD_USE_SPKAMP := false
 
 # Bluetooth

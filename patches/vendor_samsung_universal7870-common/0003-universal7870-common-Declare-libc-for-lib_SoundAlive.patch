@@ -1,0 +1,29 @@
+From 3646ecb7b60d1f58325e07d636a0b4dc50a27070 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 30 Dec 2026 22:58:33 +0000
+Subject: [PATCH] universal7870-common: Declare libc++ for
+ lib_SoundAlive_SRC384_ver320
+
+It uses operator new and delete and the C++ ABI, but none of its DT_NEEDED libraries has them, so check_elf_file stops the build. At run time libc++ is already loaded by the libraries that need this one.
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+---
+ Android.mk | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/Android.mk b/Android.mk
+index 7c26585..1108267 100644
+--- a/Android.mk
++++ b/Android.mk
+@@ -253,7 +253,7 @@ LOCAL_MODULE_TAGS := optional
+ LOCAL_MODULE_SUFFIX := .so
+ LOCAL_MULTILIB := 32
+ LOCAL_MODULE_CLASS := SHARED_LIBRARIES
+-LOCAL_SHARED_LIBRARIES := libc libdl liblog libm
++LOCAL_SHARED_LIBRARIES := libc++ libc libdl liblog libm
+ include $(BUILD_PREBUILT)
+ 
+ include $(CLEAR_VARS)
+-- 
+2.43.0
+

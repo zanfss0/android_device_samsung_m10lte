@@ -41,5 +41,4 @@
     <project name="android_hardware_samsung" path="hardware/samsung" remote="exynos7870" revision="lineage-22.2" />
 
     <project name="LineageOS/android_device_samsung_slsi_sepolicy" path="device/samsung_slsi/sepolicy" remote="github" revision="lineage-22.2" />
-    <project name="LineageOS/android_packages_resources_devicesettings" path="packages/resources/devicesettings" remote="github" revision="lineage-22.2" />
 </manifest>

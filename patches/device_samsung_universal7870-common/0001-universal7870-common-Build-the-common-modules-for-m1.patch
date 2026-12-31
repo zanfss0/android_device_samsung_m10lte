@@ -1,0 +1,28 @@
+From f8547ad7831a5372e5408afea8ae4b96bc3a790c Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 30 Dec 2026 22:47:20 +0000
+Subject: [PATCH] universal7870-common: Build the common modules for m10lte
+
+The vendor tree already lists m10lte. Without it here, none of the Make modules of this tree exist: libalsa7870, libaudior7870, the init scripts, the shims and the sensors service.
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+---
+ Android.mk | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/Android.mk b/Android.mk
+index 81449e2..d1418dd 100755
+--- a/Android.mk
++++ b/Android.mk
+@@ -16,7 +16,7 @@
+ 
+ LOCAL_PATH := $(call my-dir)
+ 
+-ifneq ($(filter a3y17lte j5y17lte a6lte j6lte j7velte j7xelte j7y17lte on7xelte, $(TARGET_DEVICE)),)
++ifneq ($(filter a3y17lte j5y17lte a6lte j6lte j7velte j7xelte j7y17lte on7xelte m10lte, $(TARGET_DEVICE)),)
+ 
+ include $(call all-makefiles-under,$(LOCAL_PATH))
+ include $(CLEAR_VARS)
+-- 
+2.43.0
+

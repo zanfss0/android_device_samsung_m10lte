@@ -1,0 +1,33 @@
+From 373fd118915c406e09157d4a0c9f37cc99945460 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 30 Dec 2026 22:47:20 +0000
+Subject: [PATCH] universal7870-common: Drop the libaudioroute_sec_helper
+ dependency
+
+No project defines it, and neither audio HAL has it in DT_NEEDED or mentions its name.
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+---
+ Android.mk | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/Android.mk b/Android.mk
+index 2b58f9d..7c26585 100644
+--- a/Android.mk
++++ b/Android.mk
+@@ -279,10 +279,10 @@ LOCAL_MODULE_SUFFIX := .so
+ LOCAL_MULTILIB := 32
+ LOCAL_MODULE_CLASS := SHARED_LIBRARIES
+ ifeq ($(TARGET_BOARD_HAS_SEC_AUDIO_HAL),true)
+-LOCAL_SHARED_LIBRARIES := libSamsungPostProcessConvertor libaudio-ril libaudior7870 libaudioroute_sec_helper libaudioutils libc++ libc libcutils libdl libfloatingfeature liblog libm libpreprocessing_nxp librecordalive libsamsungDiamondVoice libsecaudioinfo libalsa7870 libtinycompress libutils libvndsecril-client
++LOCAL_SHARED_LIBRARIES := libSamsungPostProcessConvertor libaudio-ril libaudior7870 libaudioutils libc++ libc libcutils libdl libfloatingfeature liblog libm libpreprocessing_nxp librecordalive libsamsungDiamondVoice libsecaudioinfo libalsa7870 libtinycompress libutils libvndsecril-client
+ endif
+ ifeq ($(TARGET_BOARD_HAS_TFA_SEC_AUDIO_HAL),true)
+-LOCAL_SHARED_LIBRARIES := libSamsungPostProcessConvertor libalsa7870 libaudio-ril libaudior7870 libaudioroute_sec_helper libaudioutils libc++ libc libcutils libdl libfloatingfeature liblog libm libpreprocessing_nxp librecordalive libsamsungDiamondVoice libsecaudioinfo libtfa98xx libtinycompress libutils libvndsecril-client
++LOCAL_SHARED_LIBRARIES := libSamsungPostProcessConvertor libalsa7870 libaudio-ril libaudior7870 libaudioutils libc++ libc libcutils libdl libfloatingfeature liblog libm libpreprocessing_nxp librecordalive libsamsungDiamondVoice libsecaudioinfo libtfa98xx libtinycompress libutils libvndsecril-client
+ endif
+ include $(BUILD_PREBUILT)
+ endif
+-- 
+2.43.0
+

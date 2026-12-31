@@ -240,7 +240,11 @@ You need Ubuntu, about 300 GB of free disk and 32 GB of RAM. The complete steps 
 |---|---|
 | `build/make` 0001 | LineageOS puts a copy of the recovery (~33 MB) in the vendor image. With it, the image does not fit the 240 MiB partition |
 | `build/make` 0002 | The OTA generator stops if that copy is missing |
-| `vendor/samsung/universal7870-common` | It always builds two modem libraries of the J7 Duo, even if the device has its own |
+| `device/samsung/universal7870-common` 0001 | Its `Android.mk` only builds for a list of devices, and `m10lte` was not in it. Without the patch the audio libraries, init scripts, sensors service and shims do not exist |
+| `device/samsung/universal7870-common` 0002 | The compiler of Android 15 refuses two signed one-bit fields in the `tinyalsa` copy |
+| `vendor/samsung/universal7870-common` 0001 | It always builds two modem libraries of the J7 Duo, even if the device has its own |
+| `vendor/samsung/universal7870-common` 0002 | The audio HAL depends on `libaudioroute_sec_helper`, which no project defines and the file does not use |
+| `vendor/samsung/universal7870-common` 0003 | `lib_SoundAlive_SRC384_ver320` does not declare `libc++`, and the build refuses it |
 | `kernel` 0001 | The touch firmware (`.ihex`) does not build with `O=`, which the Android build uses |
 | `kernel` 0002 | The original M10 defconfig builds no M10 DTB and has no eBPF |
 | `kernel` 0003 | Restores the stock minimum CPU frequency (546 MHz) |

@@ -60,10 +60,19 @@ Test 38 used a kernel with the QEMU serial port enabled, and skipped five driver
 `exynos_iommu_dpm_move_to_first`). Granting root, modules, the manager app and SELinux were not tested. The SM-M105F
 kernel was only compiled.
 
+Build of `lineage_m10lte` on a server, on 2026-12-30. It is not complete yet:
+
+| # | Test | Result |
+|---|---|---|
+| 39 | Soong analysis | ✅ passes, with the `secril_config_svc` rename |
+| 40 | Android.mk parsing | ✅ passes, with the audio library fixes |
+| 41 | `check_elf_file.py` of the build on the `sec_tfa` audio blobs without `LOCAL_ALLOW_UNDEFINED_SYMBOLS`, except the HAL and the two that need `libalsa7870`, and on the checked M10 blobs | ✅ pass, with vendor patch 0003 |
+| 42 | `apply.sh` patches of `build/make`, both common trees and `KernelSU` on clean sources | ✅ apply |
+| 43 | Compiling | ⏳ stopped at 41% in `tinyalsa/pcm.c`. That file builds with common patch 0002, the rest was not built yet |
+
 ## 4.2 What was NOT tested
 
-- **A full LineageOS build.** It needs ~300 GB; this environment had less than 20 GB free. Soong, SELinux
-  (`neverallow`) or VINTF errors may show up.
+- **A full LineageOS build.** See test 43. Compiler, SELinux (`neverallow`) or VINTF errors may show up.
 - Everything that depends on the device: boot, display, touch, modem, camera, audio, Wi-Fi, power use.
 
 Defects found by the tests and already fixed:

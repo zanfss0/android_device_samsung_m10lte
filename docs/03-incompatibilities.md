@@ -68,6 +68,7 @@ The modem and GPS files are the ones of each stock firmware, not the ones of the
 | `libril.so` has the name of the LineageOS one | Renamed to `libril-samsung.so`, as in the common tree |
 | `libsec-ril*.so` passes a bad pointer to `libril` when Android asks for the SMS centre number (**hypothesis**: the common tree has this fix for the 64-bit file of the J7 Duo, and the code is the same) | One instruction is changed: `mov r3, r8` to `movs r3, #0` |
 | `gps.cfg` asks for an old hash in assisted GPS | `Agnss_ShaVariant=256`, as in the common tree |
+| `hardware/samsung` builds a `secril_config_svc` from source, and Soong stops with "found in multiple namespaces" | The module of the M10 file has the suffix `_m10lte`. The installed name does not change |
 | The common tree always builds `libaudio-ril` and `libvndsecril-client` of the J7 Duo | Patch in `patches/vendor_samsung_universal7870-common` |
 
 The `libril` of the M10 offers the same HAL versions as the one of the J7 Duo, so the HAL manifest did not change.

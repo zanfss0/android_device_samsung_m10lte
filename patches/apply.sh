@@ -31,4 +31,5 @@ apply() {
 apply build/make build_make
 apply kernel/samsung/exynos7870 kernel_samsung_exynos7870
 apply kernel/samsung/exynos7870/KernelSU kernel_samsung_exynos7870_KernelSU
+apply device/samsung/universal7870-common device_samsung_universal7870-common
 apply vendor/samsung/universal7870-common vendor_samsung_universal7870-common

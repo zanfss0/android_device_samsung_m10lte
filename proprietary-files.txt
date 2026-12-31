@@ -40,7 +40,7 @@ vendor/etc/init/vendor.samsung.hardware.gnss@2.0-service.rc
 # to Soong. The complete set was checked with tools/elfdeps.py
 vendor/bin/cbd:vendor/bin/cbd_m10lte;DISABLE_DEPS
 vendor/bin/hw/rild:vendor/bin/hw/rild_m10lte;DISABLE_DEPS
-vendor/bin/secril_config_svc;DISABLE_DEPS
+vendor/bin/secril_config_svc;MODULE_SUFFIX=_m10lte;DISABLE_DEPS
 vendor/etc/plmn_delta.bin
 vendor/etc/plmn_delta_attaio.bin
 vendor/etc/plmn_delta_hktw.bin
